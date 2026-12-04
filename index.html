@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2545">
+  <title>Performative Social Choice: Approval of a Deployed Model Needs Evidence from Its Rival's Electorate</title>
+  <meta name="description" content="A position paper accepted for a talk at the AAAI 2027 workshop on Social Choice for AI Ethics and Safety (SC4AI). Approval measured among a deployed model's own users cannot show that people chose it; rival ratification asks whether the model beats each rival in an electorate assigned to that rival.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Performative Social Choice">
+  <meta property="og:description" content="Approval of a deployed model needs evidence from its rival's electorate. AAAI 2027 SC4AI workshop, accepted for a talk.">
+  <meta property="og:image" content="static/images/figure1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,600,700|Source+Code+Pro:500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/page.css">
+  <link rel="stylesheet" href="static/css/extras.css">
+  <link rel="stylesheet" href="static/css/site.css">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+</head>
+<body>
+
+<nav class="vb-nav" aria-label="Sections">
+  <div class="inner">
+    <a class="brand" href="#top">Performative Social Choice</a>
+    <div class="links">
+      <a href="#venue">AAAI-27 SC4AI</a>
+      <a href="#tldr">TL;DR</a>
+      <a href="#self">Self-ratification</a>
+      <a href="#invariance">Invariance</a>
+      <a href="#array">Rival ratification</a>
+      <a href="#report">Report</a>
+      <a href="#checklist">Checklist</a>
+      <a href="#views">Objections</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#BibTeX">BibTeX</a>
+      <a href="#team">Team</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero vb-hero" id="top">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <div class="badge-row">
+        <span class="pill ws"><i class="fas fa-vote-yea"></i> AAAI 2027 &middot; SC4AI</span>
+        <span class="pill acc">Accepted</span>
+        <span class="pill talk"><i class="fas fa-microphone"></i> Talk</span>
+        <span class="pill pos"><i class="fas fa-bullhorn"></i> Position paper</span>
+      </div>
+      <h1 class="title is-1 publication-title"><span class="grad-text">Performative Social Choice</span>: Approval of a Deployed Model Needs Evidence from Its Rival's Electorate</h1>
+      <p class="tagline">A claim that people chose a model should state which deployment shaped those people, and whether the choice survives under the rival's.</p>
+
+      <div class="publication-authors">
+        <div class="author-list">
+          <span class="author-block"><a href="https://tirtho149.github.io/" target="_blank" rel="noopener">Tirtho Roy</a></span>
+          <span class="author-block"><a href="https://www.linkedin.com/in/ushashi-bhattacharjee/" target="_blank" rel="noopener">Ushashi Bhattacharjee</a></span>
+        </div>
+      </div>
+      <div class="affils">Iowa State University</div>
+
+      <div class="publication-links">
+        <span class="link-block"><a class="button is-normal is-rounded is-dark is-soon" aria-disabled="true"><span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper (soon)</span></a></span>
+        <span class="link-block"><a class="button is-normal is-rounded is-dark is-soon" aria-disabled="true"><span class="icon"><i class="fas fa-book-open"></i></span><span>OpenReview (soon)</span></a></span>
+        <span class="link-block"><a class="button is-normal is-rounded is-dark is-soon" aria-disabled="true"><span class="icon"><i class="fas fa-microphone"></i></span><span>Talk (soon)</span></a></span>
+        <span class="link-block"><a href="#BibTeX" class="button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-quote-right"></i></span><span>BibTeX</span></a></span>
+      </div>
+
+      <!-- interactive: regime simulator -->
+      <div class="demo" id="demo" aria-label="Interactive: two models, three electorates">
+        <div class="dq"><span class="tag">Try it</span><span>Two models, <b class="ca">a</b> and <b class="cb">b</b>. Move how much each deployment pulls its own users.</span><span class="illus">Toy electorate</span></div>
+        <div class="sim">
+          <div class="sim-l">
+            <div class="sl"><label for="s-ref">Reference margin <i>m</i><sub>&empty;</sub>(<i>a</i>,<i>b</i>)</label><input type="range" id="s-ref" min="-0.3" max="0.3" step="0.01" value="0.04"><output id="o-ref"></output></div>
+            <div class="sl"><label for="s-ea">Pull of <b class="ca">a</b> on its users</label><input type="range" id="s-ea" min="-0.1" max="0.2" step="0.01" value="0.06"><output id="o-ea"></output></div>
+            <div class="sl"><label for="s-eb">Pull of <b class="cb">b</b> on its users</label><input type="range" id="s-eb" min="-0.1" max="0.2" step="0.01" value="0.06"><output id="o-eb"></output></div>
+            <div class="sim-row"><span class="sim-k">Incumbent</span><span id="inc-seg"></span></div>
+            <div class="sim-row"><span class="sim-k">Presets</span><span id="presets" class="ld-presets"></span></div>
+            <div id="strips" class="strips"></div>
+            <p class="sim-hint">Each dot is 1% of an electorate: <span class="ca">a</span> above <span class="cb">b</span>, or <span class="cb">b</span> above <span class="ca">a</span>. Ringed dots moved under exposure. A negative pull is backlash.</p>
+          </div>
+          <div class="sim-r">
+            <div id="plane" class="plane"></div>
+            <div class="verdicts">
+              <div class="vd"><span class="vk"><i class="fas fa-chart-bar"></i> Logs of the incumbent</span><span id="v-log"></span></div>
+              <div class="vd"><span class="vk"><i class="fas fa-user-clock"></i> Holdout row &empty;</span><span id="v-hold"></span></div>
+              <div class="vd good"><span class="vk"><i class="fas fa-random"></i> Rival ratification</span><span id="v-rival" class="vr"></span></div>
+              <div class="vd"><span class="vk"><i class="fas fa-sync-alt"></i> Retraining by majority</span><span id="v-retrain" class="chain"></span></div>
+            </div>
+            <p class="demo-note" id="v-note">&nbsp;</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><div class="num">5</div><div class="lbl">elementary propositions, proofs in the appendix</div></div>
+        <div class="stat"><div class="num">4</div><div class="lbl">cells per pair: two robust, lock-in, reversal</div></div>
+        <div class="stat"><div class="num">3</div><div class="lbl">conditions that fix the certificate</div></div>
+        <div class="stat"><div class="num">1</div><div class="lbl">bounded reporting protocol</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Venue -->
+<section class="section" id="venue" style="padding-top:2rem;padding-bottom:2rem">
+  <div class="container reveal">
+    <div class="nips-band">
+      <div class="in">
+        <div class="logo ws-logo">SC4AI<br><small>AAAI 2027</small></div>
+        <div>
+          <div class="k">AAAI 2027 workshop &middot; Oral presentation</div>
+          <h2>Accepted for a talk at the Workshop on Social Choice for AI Ethics and Safety (SC4AI'27)</h2>
+          <p>A one-day workshop at AAAI-27 in Montr&eacute;al. The talk and camera-ready version will be added here.</p>
+          <div class="meta"><span><i class="fas fa-check-circle"></i>Decision: Accept (Talk)</span><span><i class="fas fa-map-marker-alt"></i>Montr&eacute;al, Canada</span><span><i class="fas fa-calendar-alt"></i>February 2027</span></div>
+        </div>
+        <div class="go">
+          <a class="s" href="#BibTeX"><i class="fas fa-quote-right"></i> Cite</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TL;DR -->
+<section class="section is-tint" id="tldr">
+  <div class="container reveal">
+    <div class="tldr-card">
+      <div class="hd"><i class="fas fa-lightbulb"></i> The loop</div>
+      <div class="bd">
+        <p>Providers steer models with feedback from the people who use them. Use can change what those people prefer and who stays to give feedback. Social choice theory usually takes the profile as given.</p>
+        <p class="key"><b class="k">TL;DR</b>A claim of collective approval for a deployed model is a <b>causal claim about deployment regimes</b>. Test it with <b>rival ratification</b>: the model should beat each rival in an electorate <b>assigned to that rival</b>.</p>
+      </div>
+    </div>
+    <div class="fig-card" style="margin-top:1.4rem">
+      <img class="zoomable" src="static/images/figure1.png" alt="Figure 1 of the paper: (a) the regime array and the cells each test reads, (b) the sign plane of pair cells, (c) the proposed protocol">
+      <p class="description"><b>Figure 1.</b> (a) Which cells of the regime array each test reads. (b) The sign plane: robust, lock-in and reversal. (c) The proposed protocol. Click to zoom.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Prop 1 -->
+<section class="section" id="self">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Proposition 1</span><h2 class="title is-3">Every alternative can ratify itself</h2></div>
+    <div class="formula">
+      <div class="eq">If <i>f</i> is onto and <i>g</i> : <i>A</i> &rarr; <i>A</i> is any map, some array has <i>f</i>(&mu;<sub><i>a</i></sub>) = <i>g</i>(<i>a</i>) for all <i>a</i>.</div>
+      <p><b>Self-ratified</b> means <i>f</i>(&mu;<sub><i>a</i></sub>) = <i>a</i>: <i>a</i> wins in the electorate its own deployment formed.</p>
+    </div>
+    <div class="sr" id="sr">
+      <div class="sr-ctl">
+        <div><span class="sim-k">Map <i>g</i></span><span id="sr-g"></span></div>
+        <div><span class="sim-k">Rule <i>f</i></span><span id="sr-f"></span></div>
+      </div>
+      <div id="sr-rows" class="sr-rows"></div>
+      <p class="sr-sum" id="sr-sum"></p>
+    </div>
+    <div class="takeaway"><span class="icon"><i class="fas fa-lightbulb"></i></span><span>Self-ratification alone cannot separate an approved alternative from one that shaped its electorate.</span></div>
+  </div>
+</section>
+
+<!-- Prop 2 + 3 -->
+<section class="section is-tint" id="invariance">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Propositions 2 and 3</span><h2 class="title is-3">Invariance collapses to a contested band</h2></div>
+    <div class="formula">
+      <div class="eq">Invariant at every electorate &rArr; <i>f</i> is constant.</div>
+      <p><b>Proof idea.</b> Walk from &mu; to &nu; in steps no larger than &epsilon;. A nonconstant rule must change its winner at some step.</p>
+    </div>
+    <div class="chainbox" id="chainbox">
+      <div class="sl"><label for="s-k">Step size &epsilon;</label><input type="range" id="s-k" min="0" max="5" step="1" value="1"><output id="o-k"></output></div>
+      <div id="chain" class="chainrow" aria-live="polite"></div>
+      <p class="sim-hint" id="chain-note"></p>
+    </div>
+    <div class="band">
+      <div class="bcard"><div class="bh">Contested band</div><p>If <i>d</i>(&mu;<sub><i>z</i></sub>, &mu;<sub>&empty;</sub>) &le; &epsilon;, every margin moves by at most 2&epsilon;.</p><p><b>|<i>m</i><sub>&empty;</sub>| &gt; 2&epsilon;</b>: the winner is the same in both regimes.<br><b>|<i>m</i><sub>&empty;</sub>| &lt; 2&epsilon;</b>: deployment can decide the vote.</p></div>
+    </div>
+    <div class="takeaway"><span class="icon"><i class="fas fa-lightbulb"></i></span><span>No nonconstant rule that reads only the observed profile is invariant to small exposure shifts at every electorate. Invariance can hold only on part of the domain; for majority on two alternatives, outside the band.</span></div>
+  </div>
+</section>
+
+<!-- Regime array + characterization -->
+<section class="section" id="array">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Propositions 4 and 5</span><h2 class="title is-3">Rival ratification</h2></div>
+    <div class="formula">
+      <div class="eq"><i>C</i>(<i>a</i>, <i>b</i>; <i>M</i>) = [ <i>m</i><sub><i>b</i></sub>(<i>a</i>, <i>b</i>) &gt; 0 ]</div>
+      <p><b>Rival-ratified.</b> The electorate shaped by <i>b</i> still prefers <i>a</i>. Among certificates that read rows <i>a</i>, <i>b</i> and &empty;, it is the only one meeting the three conditions below.</p>
+    </div>
+    <div class="ra">
+      <div class="ra-l">
+        <h3>Which cells does a test of <i>a</i> read?</h3>
+        <div id="ra-seg"></div>
+        <div id="ra-grid" class="ra-grid"></div>
+        <p class="sim-hint">Solid row: what ordinary operation reveals (active users of incumbent <i>a</i>).</p>
+      </div>
+      <div class="ra-r">
+        <h3>Switch the conditions off</h3>
+        <div id="cond" class="cond"></div>
+        <div id="cands" class="cands"></div>
+      </div>
+    </div>
+    <div class="takeaway"><span class="icon"><i class="fas fa-lightbulb"></i></span><span>The choice of conditions is a choice of which row to trust. Absent spillover, a developer cannot earn the certificate for <i>a</i> by shaping <i>a</i>'s electorate.</span></div>
+  </div>
+</section>
+
+<!-- Report calculator -->
+<section class="section is-tint" id="report">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Protocol</span><h2 class="title is-3">A ratification report</h2></div>
+    <p class="same">The defaults are the paper's hypothetical example: a warm assistant <b class="ca">a</b> and a candid one <b class="cb">b</b>.</p>
+    <div class="calc">
+      <div class="calc-l">
+        <div class="sl"><label for="c-n">Assigned per arm</label><input type="range" id="c-n" min="500" max="20000" step="100" value="4000"><output id="o-n"></output></div>
+        <div class="sl"><label for="c-r">Response rate <i>r</i></label><input type="range" id="c-r" min="0.5" max="1" step="0.01" value="0.95"><output id="o-r"></output></div>
+        <div class="sl"><label for="c-pa">Respondents for <i>a</i>, arm <span class="ca">a</span></label><input type="range" id="c-pa" min="0.3" max="0.7" step="0.01" value="0.56"><output id="o-pa"></output></div>
+        <div class="sl"><label for="c-pb">Respondents for <i>a</i>, arm <span class="cb">b</span></label><input type="range" id="c-pb" min="0.3" max="0.7" step="0.01" value="0.44"><output id="o-pb"></output></div>
+        <button class="button is-small is-rounded" type="button" id="c-reset"><i class="fas fa-undo"></i>&nbsp; Paper's example</button>
+      </div>
+      <div class="calc-r">
+        <div id="ci" class="ci"></div>
+        <div class="outcome" id="c-out"></div>
+        <div class="c-small" id="c-eps"></div>
+      </div>
+    </div>
+    <div class="formula small">
+      <p><b>Margin over those assigned</b> lies in [<i>r</i>&thinsp;<i>m&#770;</i> &minus; (1&minus;<i>r</i>), <i>r</i>&thinsp;<i>m&#770;</i> + (1&minus;<i>r</i>)], widened by a 95% Wald term (variance at most one). People who left the arm's model stay counted. A pair whose interval contains zero is unresolved and follows lock-in.</p>
+    </div>
+    <div class="decs">
+      <div class="dc rob"><b>Robust</b><span>Result stands: &ldquo;approved across regimes.&rdquo;</span></div>
+      <div class="dc lock"><b>Lock-in</b><span>No approval claim; the choice passes to a process named in advance.</span></div>
+      <div class="dc rev"><b>Reversal</b><span>The re-vote is not used for retraining.</span></div>
+      <div class="dc unr"><b>Unresolved</b><span>Treated as lock-in.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Checklist -->
+<section class="section" id="checklist">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Interactive</span><h2 class="title is-3">Report checklist</h2></div>
+    <p class="same">Tick what a sponsor has done. Each item closes a step or a loophole named in the paper.</p>
+    <div class="ck" id="ck"></div>
+    <div class="ck-bar"><span id="ck-n"></span><div class="mbar"><span class="lo" id="ck-b"></span></div></div>
+  </div>
+</section>
+
+<!-- Alternative views -->
+<section class="section is-tint" id="views">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Alternative views</span><h2 class="title is-3">Objections, and what would count against the thesis</h2></div>
+    <div class="views">
+      <details open><summary>Exposure is often learning.</summary><p>The strongest objection. Preference data cannot separate learning from manipulation without a further standard. Lock-in is no verdict against <i>a</i>, only a finding that the data do not decide.</p></details>
+      <details><summary>A holdout panel is simpler.</summary><p>When a true reference exists, it is cheaper. Rival arms are needed where row &empty; is contaminated or inexperienced, and they can show lock-in. The two tests can be reported together.</p></details>
+      <details><summary>Model the dynamics instead.</summary><p>A complement. Randomized arms identify the regime effects those models need. A planner must still choose whose judgment scores the trajectory.</p></details>
+      <details><summary>Elections tolerate persuasive incumbents.</summary><p>The claim is evidential, not legal. &ldquo;Our users prefer <i>a</i>&rdquo; remains true; &ldquo;the public chose <i>a</i> over <i>b</i>&rdquo; needs independence from the deployment decision.</p></details>
+    </div>
+    <div class="wrong">
+      <div class="wh"><i class="fas fa-flask"></i> The proposed test</div>
+      <p>Compare log-based approval, the holdout test and rival ratification on a low-stakes behavior such as verbosity.</p>
+      <ul>
+        <li>Gaps small relative to decision margins: logs suffice in practice.</li>
+        <li>Heavy spillover or nonresponse: counts against this implementation.</li>
+        <li>Holdout and rival tests agree on nearly every pair: the holdout should replace the arms.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Abstract -->
+<section class="section" id="abstract">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Paper</span><h2 class="title is-3">Abstract</h2></div>
+    <div class="prose has-text-justified"><p>We argue that a claim of collective approval for a deployed AI model is a causal claim about deployment regimes, and that it needs evidence from people randomly assigned to rival regimes. Providers steer models with feedback from people who use them, yet use can change what those people prefer and who stays to give feedback. Social choice theory usually takes the profile as given, so its axioms leave this loop unconstrained. We formalize the loop as performative social choice. No nonconstant rule that reads only the observed profile is invariant to even small exposure shifts at every electorate, and self-ratification, the natural fixed-point property, can hold for every alternative. We propose rival ratification: a model should beat each rival in an electorate assigned to that rival. We characterize this test by three conditions and specify a bounded reporting protocol. The test does not separate learning from manipulation. It tells a steering body when preference data alone cannot settle a choice.</p></div>
+    <div class="takeaway" style="margin-top:1rem"><span class="icon"><i class="fas fa-info-circle"></i></span><span>A proof-only position paper with no experiments. Electorates and numbers on this page are toy or hypothetical.</span></div>
+  </div>
+</section>
+
+<!-- BibTeX -->
+<section class="section is-tint" id="BibTeX">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Cite</span><h2 class="title is-3">BibTeX</h2></div>
+    <p class="bib-status">Accepted for a talk at the Workshop on Social Choice for AI Ethics and Safety (SC4AI) at AAAI-27.</p>
+    <div class="bib-wrap">
+      <button class="copy-btn" type="button" data-copy="bibtex"><i class="far fa-copy"></i> Copy</button>
+      <pre><code id="bibtex">@inproceedings{roy2027performative,
+  title     = {Performative Social Choice: Approval of a Deployed
+               Model Needs Evidence from Its Rival's Electorate},
+  author    = {Roy, Tirtho and Bhattacharjee, Ushashi},
+  booktitle = {AAAI 2027 Workshop on Social Choice for AI Ethics
+               and Safety (SC4AI)},
+  year      = {2027}
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="section" id="team">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">People</span><h2 class="title is-3">Team</h2></div>
+    <div class="team">
+      <div class="member"><a href="https://tirtho149.github.io/" target="_blank" rel="noopener"><div class="ph"><img src="static/images/team/Tirtho.png" alt="Tirtho Roy"></div><div class="nm">Tirtho Roy</div></a><div class="af">Iowa State University</div><div class="links2"><a href="https://www.linkedin.com/in/tirtho-roy-apon/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="https://scholar.google.com/citations?user=v1y3XMUAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a></div></div>
+      <div class="member"><a href="https://www.linkedin.com/in/ushashi-bhattacharjee/" target="_blank" rel="noopener"><div class="ph"><img src="static/images/team/Ushashi.png" alt="Ushashi Bhattacharjee"></div><div class="nm">Ushashi Bhattacharjee</div></a><div class="af">Iowa State University</div><div class="links2"><a href="https://scholar.google.com/citations?user=nE0JzCEAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <p>Iowa State University. This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>, which was adopted from the <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page. This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="static/js/ui.js"></script>
+<script src="static/js/site.js"></script>
+</body>
+</html>
